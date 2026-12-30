@@ -1,0 +1,265 @@
+Babel, branch every-place-hell, commit 79719277d4acae9056bcfc912a5dd506d96a3283
+Base: origin/main 9f2002be153e0d8f19a83456e7725c7c5761f80e
+2026-12-30 18:33 -03, macOS 27.3.1, node v24.13.0, Python 3.12.3, Python 3.12.3 (scratch), Playwright 1.66.1
+
+$ git status --short
+-> exit 0, 0 s
+
+$ python3 scripts/bundle.py --check
+Top candidate matches 136 of 274
+-> exit 0, 0 s
+
+$ python3 scripts/catalog.py --check
+manuscripts.md 4472 lines
+SHA256SUMS 741 lines
+-> exit 0, 1 s
+
+$ python3 tests/check.py
+Top candidate matches 136 of 274
+Top candidate matches 136 of 274
+Offline checks passed
+-> exit 0, 5 s
+
+$ python3 tests/underworld.py
+88 places in 86 verses match 11 archived editions
+-> exit 0, 7 s
+
+$ python3 scripts/underworld.py && git diff --exit-code --stat
+-> exit 0, 3 s
+
+$ node scripts/pages.mjs
+13843 pages 13843 titles 13843 descriptions
+Internal routes and sitemap verified.
+-> exit 0, 5 s
+
+$ node scripts/pages.mjs --check
+13843 pages 13843 titles 13843 descriptions
+Internal routes and sitemap verified.
+-> exit 0, 2 s
+
+$ git diff --exit-code --stat
+-> exit 0, 0 s
+
+$ node tests/video.mjs
+Video range checks passed
+-> exit 0, 0 s
+
+$ node tests/speech.mjs
+Live voice guard, transcript, complete sentences and single-voice retries passed
+-> exit 0, 0 s
+
+$ node tests/church-feed.mjs
+Church publication, stale writes, private evidence and fallback checks passed
+Parish publication, stale updates and restricted endpoints passed
+Live queue authorization, uniqueness and heartbeat expiry passed
+-> exit 0, 1 s
+
+$ $SCRATCH/venv/bin/python tests/voices.py
+Speech event, transcript and format checks passed
+-> exit 0, 0 s
+
+$ $SCRATCH/venv/bin/python tests/parish-queue.py
+Six distinct country workers, clean capture handoff, checkpoint merge and Polish profiles passed
+-> exit 0, 0 s
+
+$ $SCRATCH/venv/bin/python -I $SCRATCH/community/community.py 9f2002be153e0d8f19a83456e7725c7c5761f80e
+Community checks passed.
+-> exit 0, 1 s
+
+$ node tests/underworld.cjs
+88 places, two languages, two series and seven widths passed in chromium
+-> exit 0, 24 s
+
+$ BABEL_URL=http://localhost:8787/ node tests/underworld.cjs
+88 places, two languages, two series and seven widths passed in chromium
+-> exit 0, 30 s
+
+$ BABEL_URL=http://localhost:8787/ BROWSER=webkit node tests/underworld.cjs
+88 places, two languages, two series and seven widths passed in webkit
+-> exit 0, 26 s
+
+$ BABEL_URL=http://localhost:8787/ BROWSER=firefox node tests/underworld.cjs
+88 places, two languages, two series and seven widths passed in firefox
+-> exit 0, 17 s
+
+$ BABEL_URL=http://localhost:8787/ node tests/indexing.cjs
+Direct HTML and metadata passed with JavaScript disabled
+Clean URLs, legacy links, browser history and anchors passed 1280
+Clean URLs, legacy links, browser history and anchors passed 375
+-> exit 0, 16 s
+
+$ node tests/browser.cjs
+Browser checks passed
+-> exit 0, 13 s
+
+$ node tests/explore.cjs
+Evidence, book connections, edition samples and topic links passed
+-> exit 0, 14 s
+
+$ node tests/connections.cjs
+1280 en passed
+375 pt passed
+320 en passed
+800 pt passed
+-> exit 0, 17 s
+
+$ node tests/theme.cjs
+OK 1280 en
+OK 390 pt
+OK 320 en
+OK 1181 pt
+-> exit 0, 13 s
+
+$ node tests/contrast.cjs
+Contrast and missing system preference passed
+-> exit 0, 12 s
+
+$ node tests/timelines.cjs
+Paired histories passed 1280
+Paired histories passed 375
+Paired histories passed 320
+-> exit 0, 8 s
+
+$ node tests/new.cjs
+1280 en passed
+375 pt passed
+320 en passed
+800 pt passed
+1240 pt passed
+-> exit 0, 13 s
+
+$ node tests/religions.cjs
+Religion tree, dates, search, linked sources and navigation passed 1440
+Religion tree, dates, search, linked sources and navigation passed 390
+Religion tree, dates, search, linked sources and navigation passed 320
+Religion tree, dates, search, linked sources and navigation passed 830
+Religion tree, dates, search, linked sources and navigation passed 1200
+-> exit 0, 21 s
+
+$ node tests/church.cjs
+ihm 1280 [ 319, 225, 262, 318, 318, 262 ]
+mogi 1280 [ 576 ]
+ihm 375 [ 319, 225, 262, 318, 318, 262 ]
+mogi 375 [ 576 ]
+ihm 320 [ 319, 225, 262, 318, 318, 262 ]
+mogi 320 [ 576 ]
+ihm 800 [ 319, 225, 262, 318, 318, 262 ]
+mogi 800 [ 576 ]
+ihm 1190 [ 319, 225, 262, 318, 318, 262 ]
+mogi 1190 [ 576 ]
+-> exit 0, 39 s
+
+$ node tests/coverage.cjs
+1440 3,206
+Jurisdictions
+32,053
+With named clergy
+28,216
+No names found
+2,388
+Failed lookups
+2,054
+No local records
+390 3.206
+Jurisdições
+32.053
+Com clero identificado
+28.216
+Sem nomes
+2.388
+Falhas na busca
+2.054
+Sem registros locais
+320 3,206
+Jurisdictions
+32,053
+With named clergy
+28,216
+No names found
+2,388
+Failed lookups
+2,054
+No local records
+-> exit 0, 10 s
+
+$ node tests/correlation.cjs
+1440 navigation, tied scores, source details, time, filters, missing data and CSV passed
+375 navigation, tied scores, source details, time, filters, missing data and CSV passed
+320 navigation, tied scores, source details, time, filters, missing data and CSV passed
+-> exit 0, 16 s
+
+$ node tests/image-viewer.cjs
+1280 en online 11 image previews passed
+375 pt online 11 image previews passed
+390 pt offline 11 image previews passed
+-> exit 0, 10 s
+
+$ node tests/images.cjs
+1366 335 Church images decoded plus manuscript checks, no external requests
+390 335 Church images decoded plus manuscript checks, no external requests
+-> exit 0, 9 s
+
+$ node tests/player.cjs
+200 rite-19-lines-0 undefined
+200 rite-19-lines-0-1 undefined
+rite-19-lines-0 [ 1051.800000011921, 0.25, 'Playing' ]
+rite-19-lines-0 [ 0.20000004768371582, 0.25, 'Playing' ]
+200 rite-4-lines-1 undefined
+rite-4-lines-1 [ 17.5, 0.25, 'Playing' ]
+rite-4-lines-1 [ 0.30000001192092896, 0.25, 'Playing' ]
+200 rite-40-lines-0 undefined
+rite-40-lines-0 [ 12, 0.25, 'Playing' ]
+200 rite-32-lines-0 undefined
+rite-32-lines-0 [ 15.199999988079071, 0.25, 'Playing' ]
+200 rite-32-lines-1 undefined
+rite-32-lines-1 [ 14.699999988079071, 0.25, 'Playing' ]
+rite-32-lines-1 [ 0.19999998807907104, 0.25, 'Playing' ]
+Player checks passed
+-> exit 0, 6 s
+
+$ node tests/branches.cjs
+{ people: 27660, expanded: 2411, eastern: 570 }
+branches ok 1280
+branches ok 375
+branches ok 320
+-> exit 0, 37 s
+
+$ git status --short
+-> exit 0, 0 s
+
+$ python3 scripts/audit.py
+-> exit 0
+
+$ /usr/bin/python3 tests/check.py && /usr/bin/python3 tests/underworld.py   (Python 3.9.6, the oldest version the README names)
+Offline checks passed
+88 places in 86 verses match 11 archived editions
+
+Each commit after 7ff42a2 on its own, in a scratch clone: bundle.py --check, catalog.py --check, check.py, underworld.py, pages.mjs, pages.mjs --check
+cecfee5 ok
+9f58342 ok
+74c29a9 ok
+96c3edf ok
+7971927 ok
+
+Faults put in on purpose, one at a time, then removed. Each one made a test fail
+- data/underworld.tsv: the King James word in Psalm 55:15 changed: tests/underworld.py
+- data/underworld.tsv: the first "helle" of 2 Peter 2:4 marked in Wycliffe instead of the second: tests/underworld.py
+- public/underworld-data.js: one word edited by hand: tests/check.py
+- scripts/underworld.py: one verb "to ask" taken off the list: tests/underworld.py
+- public/underworld-chart.js: the pointer picks the neighbour thread: tests/underworld.cjs
+- public/underworld-chart.js: the threads of "hell" stand 10 percent apart: tests/underworld.cjs
+- public/underworld.js: a click no longer keeps the place: tests/underworld.cjs
+- public/underworld.js: "pit" counted as hell: tests/underworld.cjs
+- public/underworld.js: a failed drawing file throws an error again: tests/underworld.cjs on the preview
+- public/underworld.js: the address changes on every key: tests/underworld.cjs in WebKit on the preview
+One more change made no test fail: letters of "hell" stretched past their threads. The painted bars kept their width, and the test measures the bars.
+
+Not run
+- tests/live.py checks the published site, so it applies after a release.
+- tests/church-feed.cjs needs a local Worker seeded with a Church release. Nothing it covers changed. tests/church-feed.mjs ran.
+- LIVE_SPEECH options of tests/new.cjs and tests/player.cjs call the published speech service.
+
+Open pull requests, checked against 7971927
+#9 at 69b5463: conflict in research/SHA256SUMS. Merged in a scratch clone, then catalog.py: check.py and pages.mjs --check passed.
+#10 at 2302a67: no conflict
+#12 at 29cdf65: conflict in manuscripts.md and research/SHA256SUMS. Merged in a scratch clone, then catalog.py: check.py and pages.mjs --check passed.
